@@ -12,7 +12,8 @@
   --stay-next: #dbe7ea;
   --stay-wait: #f0dfbb;
   --night: #1d2c38;
-  --display: 'Limelight', Georgia, serif;
+  --display: 'Gluten', 'Inter', sans-serif;
+  --logo-pdf: 'Limelight', Georgia, serif; /* la letra real del PDF */
   --body: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
   color-scheme: light;
 }
@@ -42,8 +43,8 @@ button { font: inherit; color: inherit; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 12px; z-index: 9; background: var(--paper); padding: 8px 14px; }
 
-h1, h2, .hour, .kinds, .foot-logo { font-family: var(--display); font-weight: 400; color: var(--brand); }
-h2 { font-size: clamp(2.4rem, 5.6vw, 4.6rem); line-height: 1.04; text-wrap: balance; }
+h1, h2, .hour, .kinds, .foot-logo { font-family: var(--display); font-weight: 900; color: var(--brand); }
+h2 { font-size: clamp(2.2rem, 5vw, 4.1rem); line-height: 1.08; text-wrap: balance; }
 h3 { font-size: 1.3rem; line-height: 1.3; font-weight: 600; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border-radius: 14px; background: #2b6488; color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color .2s, transform .2s; }
@@ -55,6 +56,9 @@ h3 { font-size: 1.3rem; line-height: 1.3; font-weight: 600; }
 
 /* Barra superior */
 .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; }
+.brand { display: block; flex-shrink: 0; }
+.brand img { display: block; width: auto; height: 46px; transition: transform .3s; }
+.brand:hover img { transform: rotate(-6deg); }
 .top nav { display: flex; gap: 28px; }
 .top nav a { text-decoration: none; font-weight: 500; font-size: .97rem; padding: 10px 0; }
 .top nav a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 5px; }
@@ -64,14 +68,14 @@ h3 { font-size: 1.3rem; line-height: 1.3; font-weight: 600; }
 
 /* Portada */
 .hero { padding-top: clamp(12px, 2vw, 28px); }
-h1 { font-size: min(15.6vw, 12.4rem); line-height: 1.04; text-align: center; white-space: nowrap; }
+h1 { font-size: min(14.6vw, 11.5rem); line-height: 1.04; text-align: center; white-space: nowrap; }
 .hero-row { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: clamp(12px, 1.6vw, 24px); }
 .lead { max-width: 36ch; font-size: clamp(1.15rem, 1.9vw, 1.5rem); line-height: 1.42; font-weight: 500; text-wrap: pretty; }
 
-.board-wrap { position: relative; margin-top: clamp(110px, 10vw, 128px); }
-.board { border-radius: 22px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 24px 50px -28px rgba(60, 48, 20, .4); overflow: hidden; }
+.board-wrap { position: relative; margin-top: clamp(40px, 5vw, 72px); }
+.board { position: relative; z-index: 1; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 24px 50px -28px rgba(60, 48, 20, .4); overflow: hidden; }
 .board-scroll { overflow-x: auto; }
-.gantt { min-width: 700px; }
+.gantt { min-width: max(700px, 100%); }
 .g-row { display: grid; grid-template-columns: 92px repeat(7, 1fr); min-height: 58px; border-bottom: 1px solid var(--line); position: relative; }
 .g-row > span { border-left: 1px solid var(--line); grid-row: 1; }
 .g-room { padding: 9px 16px; font-weight: 600; line-height: 1.25; font-size: .95rem; grid-row: 1; }
@@ -117,7 +121,7 @@ h1 { font-size: min(15.6vw, 12.4rem); line-height: 1.04; text-align: center; whi
 .sheet { background: #fff; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55); padding-bottom: 28px; font-size: .84rem; line-height: 1.4; }
 .sheet > :not(.sheet-head) { margin-inline: 26px; }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; background: #F5EEDD; border-bottom: 4px solid #86b3cf; padding: 26px 26px 18px; }
-.sheet-head span { font: 1.9rem/1 var(--display); color: #86b3cf; }
+.sheet-head span { font: 1.9rem/1 var(--logo-pdf); color: #86b3cf; }
 .sheet-head small { font-weight: 600; font-size: .84rem; }
 .sheet-title { font-size: 1.35rem; font-weight: 700; margin-block: 22px 16px; }
 .sheet-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -138,6 +142,8 @@ h1 { font-size: min(15.6vw, 12.4rem); line-height: 1.04; text-align: center; whi
 .enter p { margin: 20px 0 30px; max-width: 46ch; font-size: 1.08rem; }
 
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-block: 34px; font-size: .92rem; color: var(--muted); }
+.foot-brand { display: flex; align-items: center; gap: 12px; }
+.foot-brand img { height: 40px; width: auto; }
 .foot-logo { font-size: 1.8rem; line-height: 1.2; }
 
 /* ---------- El yeti ---------- */
@@ -146,10 +152,7 @@ button.yeti { cursor: pointer; }
 .y-clip { overflow: hidden; display: block; }
 .y-clip svg { display: block; width: 100%; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); animation: y-pop .9s .5s cubic-bezier(.3, 1.3, .5, 1) backwards; }
 .y-paws { position: absolute; left: 0; width: 100%; bottom: -5%; display: block; }
-.yeti-hero { position: absolute; right: clamp(16px, 6vw, 90px); bottom: calc(100% - 1px); width: clamp(165px, 17vw, 215px); z-index: 2; }
 .yeti-sheet { position: absolute; left: 50%; width: 190px; margin-left: -70px; top: -10px; z-index: 2; }
-.yeti-enter { width: 100%; align-self: end; }
-.yeti-enter .y-paws { display: none; }
 .yeti-sheet .y-arm { display: none; }
 
 @keyframes y-pop { from { transform: translateY(105%); } to { transform: none; } }
@@ -175,19 +178,143 @@ button.yeti { cursor: pointer; }
 @keyframes y-hop { 40% { transform: translateY(9%); } 75% { transform: translateY(-2%); } }
 .duck .y-clip svg { transform: translateY(62%); transition-duration: .22s; }
 
+/* ---------- El yeti en ilustración ----------
+   Cada yeti es una marioneta: la misma imagen recortada en cuerpo y brazos,
+   con ojos propios encima que parpadean y siguen el puntero. */
+.yeti-pic { display: block; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.yeti-pic:focus-visible { outline-offset: -6px; }
+.yp-tilt { display: block; position: relative; transform-origin: 50% 100%; transform: rotate(var(--tilt, 0deg)); transition: transform .9s cubic-bezier(.2, .8, .3, 1); }
+.yp-sway { display: block; position: relative; transform-origin: 50% 100%; }
+.yp-sway img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.yp-body { position: relative; z-index: 2; }
+.yp-arm { position: absolute; inset: 0; z-index: 1; }
+.yp-eye { position: absolute; z-index: 3; width: var(--s); aspect-ratio: 1; margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%; background: #8bb7d8; display: grid; place-items: center; }
+.yp-eye::before { content: ''; width: 46%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 32%, #fff 0 17%, #0a192f 19%); transform: translate(var(--px, 0), var(--py, 0)) scaleY(var(--lid, 1)); transition: transform .15s ease-out; }
+.blink .yp-eye::before { --lid: .12; transition-duration: .07s; }
+.happy .yp-eye::before { --lid: .55; border-radius: 50% 50% 40% 40%; }
+
+/* Cierre: el yeti abre la puerta y sale a recibirte */
+.yeti-enter { position: relative; width: 100%; max-width: 470px; justify-self: end; align-self: end; margin-bottom: -6px; perspective: 1100px; }
+.doorway { position: absolute; left: 23%; width: 52%; top: 0; bottom: 6px; border: 9px solid #24384a; border-bottom: 0; border-radius: 14px 14px 0 0; background: radial-gradient(ellipse at 50% 75%, #fffaf0 0%, #F5EEDD 50%, #e4d4b2 100%); box-shadow: 0 0 0 4px rgba(36, 56, 74, .12); }
+.doorway::after { content: ''; position: absolute; inset: 0; border-radius: 6px 6px 0 0; box-shadow: 0 0 80px 18px rgba(255, 244, 214, .7); opacity: 0; }
+.hinge { position: absolute; left: -9px; width: 6px; height: 7%; background: #9aa9b5; border-radius: 0 3px 3px 0; z-index: 5; }
+.hinge:first-child { top: 14%; }
+.hinge:last-child { top: 72%; }
+/* La luz que sale y se derrama sobre el piso */
+.door-light { position: absolute; left: 6%; right: 6%; bottom: 6px; height: 16%; z-index: 0; background: radial-gradient(ellipse at 50% 100%, rgba(255, 246, 222, .75), rgba(255, 246, 222, 0) 70%); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); opacity: 0; }
+
+.door-leaf { position: absolute; left: calc(23% + 9px); width: calc(52% - 18px); top: 9px; bottom: 6px; z-index: 4; border-radius: 6px 6px 0 0; background: linear-gradient(90deg, #2f6c92, #2b6488 60%, #275c7d); transform-origin: 0 50%; transform-style: preserve-3d; box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .12); }
+.door-leaf::before, .door-leaf::after { content: ''; position: absolute; left: 14%; right: 14%; border: 3px solid rgba(255, 255, 255, .22); border-radius: 6px; }
+.door-leaf::before { top: 7%; height: 38%; }
+.door-leaf::after { top: 52%; height: 40%; }
+/* Canto de la puerta: le da grosor al girar */
+.door-edge { position: absolute; top: 0; bottom: 0; right: 0; width: 12px; background: #1d4a66; transform-origin: 100% 50%; transform: rotateY(-90deg); }
+.door-shade { position: absolute; inset: 0; border-radius: inherit; background: #0d2433; opacity: 0; pointer-events: none; }
+.door-knob { position: absolute; right: 9%; top: 52%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: #F5EEDD; box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
+.door-handle { position: absolute; top: 32%; right: 45%; width: 190%; height: 36%; border-radius: 4px; background: #F5EEDD; box-shadow: 0 2px 0 rgba(0, 0, 0, .22); transform-origin: 100% 50%; }
+
+/* Secuencia: giran el picaporte, la puerta tiembla, se entreabre, espera y se abre con rebote */
+.yeti-enter.opened .door-handle { animation: handle-turn .5s ease-in-out .1s 2; }
+.yeti-enter.opened .door-leaf { z-index: 1; animation: door-open 1.9s cubic-bezier(.45, 0, .25, 1) forwards; transition: z-index 0s 1.05s; }
+.yeti-enter.opened .door-shade { animation: door-shade 1.9s ease forwards; }
+.yeti-enter.opened .doorway::after { animation: glow-in 1.9s ease forwards; }
+.yeti-enter.opened .door-light { animation: glow-in 1.9s ease forwards; }
+@keyframes handle-turn { 50% { transform: rotate(-32deg); } }
+@keyframes door-open {
+  0% { transform: rotateY(0); }
+  8% { transform: rotateY(-4deg); } 12% { transform: rotateY(-1deg); } 16% { transform: rotateY(-5deg); } 20% { transform: rotateY(-1deg); }
+  34%, 50% { transform: rotateY(-30deg); }
+  82% { transform: rotateY(-120deg); }
+  91% { transform: rotateY(-106deg); }
+  100% { transform: rotateY(-112deg); }
+}
+@keyframes door-shade { 0%, 20% { opacity: 0; } 50% { opacity: .15; } 100% { opacity: .38; } }
+@keyframes glow-in { 0%, 22% { opacity: 0; } 40%, 50% { opacity: .45; } 100% { opacity: 1; } }
+
+/* El yeti espera adentro, recortado por el marco, y sale cuando la puerta abre */
+.yeti-enter .yp-tilt { z-index: 2; clip-path: inset(9px calc(25% + 9px) 0 calc(23% + 9px) round 6px 6px 0 0); transition: transform .9s cubic-bezier(.2, .8, .3, 1); }
+.yeti-enter .yp-sway { transform: translateY(6%) scale(.82); }
+.yeti-enter.opened .yp-tilt { clip-path: inset(-30% -30% 0 -30%); transition: clip-path .5s ease 1.35s, transform .9s cubic-bezier(.2, .8, .3, 1); }
+.yeti-enter.opened .yp-sway { transform: none; transition: transform .75s cubic-bezier(.3, 1.5, .5, 1) 1.3s; animation: y-breathe 4.2s 2.4s ease-in-out infinite; }
+.yeti-enter .arm-l { transform-origin: 31% 41%; }
+.yeti-enter .arm-r { transform-origin: 66% 41%; }
+.yeti-enter.opened .arm-l { animation: y-welcome-l 1.1s 1.8s ease-in-out, y-rest-l 5s 2.9s ease-in-out infinite; }
+.yeti-enter.opened .arm-r { animation: y-welcome-r 1.1s 1.8s ease-in-out, y-rest-r 5s 2.9s ease-in-out infinite; }
+.yeti-enter.opened.welcome .arm-l { animation: y-welcome-l 1.1s ease-in-out; }
+.yeti-enter.opened.welcome .arm-r { animation: y-welcome-r 1.1s ease-in-out; }
+@keyframes y-breathe { 50% { transform: translateY(-1.2%) scale(1.008, 1.018); } }
+@keyframes y-welcome-l { 0%, 100% { transform: none; } 35%, 60% { transform: rotate(20deg); } }
+@keyframes y-welcome-r { 0%, 100% { transform: none; } 35%, 60% { transform: rotate(-20deg); } }
+@keyframes y-rest-l { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(4deg); } }
+@keyframes y-rest-r { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+
+/* Parpadeo sobre los ojos del dibujo: un párpado del color de la cara con una línea */
+.yp-lid { position: absolute; z-index: 3; width: var(--s); aspect-ratio: 1; margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%; background: #8bb7d8; opacity: 0; display: grid; place-items: center; }
+.yp-lid::before { content: ''; width: 62%; height: 14%; border-radius: 2px; background: #0a192f; }
+.blink .yp-lid { opacity: 1; }
+
+/* ---------- Portada: el yeti en su escritorio ---------- */
+.hero-main { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 24px clamp(24px, 4vw, 64px); align-items: center; margin-top: clamp(8px, 1.5vw, 20px); }
+.hero-copy { display: grid; justify-items: start; gap: 28px; }
+.desk { display: block; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.desk-art { position: relative; display: block; aspect-ratio: 854 / 724;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
+[data-theme="dark"] .desk-art { -webkit-mask: none; mask: none; border-radius: 22px; overflow: hidden; }
+.desk-art > * { position: absolute; display: block; }
+.desk-base { inset: 0; width: 100%; height: 100%; }
+.desk-art > .yp-eye { display: grid; }
+
+/* La mano saluda desde la muñeca */
+.desk-hand { left: 40.4%; top: 34.53%; width: 13.7%; height: auto; transform-origin: 55.6% 84.9%; animation: hand-idle 3.2s ease-in-out infinite; }
+.desk.waving .desk-hand { animation: hand-wave .28s ease-in-out 10 alternate; }
+@keyframes hand-idle { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+@keyframes hand-wave { from { transform: rotate(-13deg); } to { transform: rotate(11deg); } }
+
+/* En la pantalla: el gráfico se redibuja, la dona crece y llega un mensaje */
+.desk-chart { left: 23.65%; top: 41.71%; width: 9.13%; height: 5.94%; }
+.desk-chart polyline { fill: none; stroke: #7b98aa; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: chart-draw 5s ease-in-out infinite; }
+@keyframes chart-draw { 0% { stroke-dashoffset: 1; opacity: 1; } 35%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.desk-donut { left: 35.48%; top: 42.27%; width: 3.51%; aspect-ratio: 1; height: auto; transform: rotate(-90deg); }
+.desk-donut circle.track, .desk-donut circle.part { fill: none; stroke-width: 5; }
+.desk-donut .track { stroke: #cedbdf; }
+.desk-donut .part { stroke: #405c70; stroke-dasharray: .62 1; animation: donut 6s ease-in-out infinite; }
+@keyframes donut { 0%, 100% { stroke-dasharray: .45 1; } 50% { stroke-dasharray: .78 1; } }
+.desk-bubble { left: 36.07%; top: 33.7%; width: 5.85%; height: 3.59%; background: #fff; display: grid; place-items: center; }
+.desk-bubble > span { width: 86%; height: 76%; border-radius: 30% / 45%; background: #84adca; display: flex; justify-content: center; align-items: center; gap: 9%; transform-origin: 85% 90%; animation: bubble 6s cubic-bezier(.3, 1.4, .5, 1) infinite; }
+.desk-bubble i { width: 12%; aspect-ratio: 1; border-radius: 50%; background: #fff; animation: typing .9s ease-in-out infinite; }
+.desk-bubble i:nth-child(2) { animation-delay: .15s; }
+.desk-bubble i:nth-child(3) { animation-delay: .3s; }
+@keyframes bubble { 0%, 8% { transform: scale(0); } 16%, 88% { transform: scale(1); } 96%, 100% { transform: scale(0); } }
+@keyframes typing { 0%, 60%, 100% { transform: none; opacity: .6; } 30% { transform: translateY(-35%); opacity: 1; } }
+
+/* Vapor del café */
+.desk-steam { left: 19.3%; top: 53.2%; width: 2.6%; height: 6.4%; }
+.desk-steam i { position: absolute; bottom: 0; width: 34%; height: 100%; border-radius: 50%; border-left: 2px solid rgba(120, 100, 70, .38); opacity: 0; animation: steam 3s ease-out infinite; }
+.desk-steam i:nth-child(1) { left: 0; }
+.desk-steam i:nth-child(2) { left: 34%; animation-delay: 1s; }
+.desk-steam i:nth-child(3) { left: 66%; animation-delay: 2s; }
+@keyframes steam { 0% { transform: translateY(40%) scaleY(.5) skewX(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-50%) scaleY(1) skewX(-18deg); opacity: 0; } }
+
 /* ---------- Pantallas chicas ---------- */
 @media (max-width: 860px) {
+  .hero-main { grid-template-columns: 1fr; }
   .moment { grid-template-columns: 1fr 1.2fr; }
   .moment .hour { grid-column: 1 / -1; }
   .reports-grid { grid-template-columns: 1fr; }
   .enter-grid { grid-template-columns: 1fr; }
   .enter-grid > div { padding-bottom: 0; }
-  .yeti-enter { width: min(400px, 100%); margin-inline: auto; margin-top: 24px; }
+  .yeti-enter { width: min(340px, 82%); justify-self: center; margin-top: 8px; }
+  .doorway { border-width: 7px; }
+  .door-leaf { left: calc(23% + 7px); width: calc(52% - 14px); top: 7px; }
+  .hinge { left: -7px; }
+  .door-edge { width: 9px; }
 }
 @media (max-width: 620px) {
   body { font-size: 16px; }
   .top nav { display: none; }
-  .hero-row { flex-direction: column; align-items: stretch; }
+  .hero-copy { justify-items: stretch; }
+  .hero-copy .btn { width: 100%; }
   .moment { grid-template-columns: 1fr; gap: 16px; }
   .sheet > :not(.sheet-head) { margin-inline: 16px; }
   .sheet-kpis { gap: 6px; }

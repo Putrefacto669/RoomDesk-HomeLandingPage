@@ -56,14 +56,79 @@ document.addEventListener('DOMContentLoaded', () => {
       bar.addEventListener('click', () => {
         gantt.querySelectorAll('.g-bar').forEach(b => b.setAttribute('aria-pressed', String(b === bar)));
         stay.replaceChildren(el('b', '', guest), ` en la habitación ${number}: entra el ${short(date(from))} y sale el ${short(date(to))}. Reservó por ${channel}, ${state[cls]}.`);
-        cheer(heroYeti, 'hop');
+        wave(desk);
       });
       row.append(bar);
     });
     gantt.append(row);
   });
 
-  // ---------- El yeti ----------
+  // ---------- El yeti de las ilustraciones ----------
+  // Medidas en % de cada imagen: qué parte es brazo, dónde gira y dónde están los ojos.
+  const RIGS = {
+    enter: {
+      body: 'polygon(0 0, 100% 0, 100% 30%, 67% 33%, 67% 50%, 75% 74%, 100% 74%, 100% 100%, 0 100%, 0 74%, 22% 74%, 30% 50%, 30.5% 33%, 0 30%)',
+      arms: [['arm-l', 'polygon(0 30%, 34% 32%, 34% 50%, 23% 74%, 0 74%)'], ['arm-r', 'polygon(100% 30%, 63.5% 33%, 63.5% 50%, 74% 74%, 100% 74%)']],
+      eyes: [[44.91, 23.05], [53.96, 23.37]], eye: 5.2, lids: true, door: true,
+    },
+  };
+  const pics = [...document.querySelectorAll('[data-rig]')];
+  const desk = document.querySelector('.desk');
+  pics.forEach(y => {
+    const rig = RIGS[y.dataset.rig], img = y.querySelector('img');
+    const tilt = el('span', 'yp-tilt'), sway = el('span', 'yp-sway');
+    img.classList.add('yp-body');
+    img.style.clipPath = rig.body;
+    rig.arms.forEach(([cls, clip]) => {
+      const arm = img.cloneNode();
+      arm.className = `yp-arm ${cls}`;
+      arm.style.clipPath = clip;
+      sway.append(arm);
+    });
+    sway.append(img);
+    rig.eyes.forEach(([x, yy]) => {
+      // Con "lids" se conservan los ojos del dibujo y solo se cierran al parpadear.
+      const eye = el('span', rig.lids ? 'yp-lid' : 'yp-eye');
+      eye.style.cssText = `left:${x}%;top:${yy}%;--s:${rig.eye}%`;
+      sway.append(eye);
+    });
+    tilt.append(sway);
+    if (rig.door) {
+      // Puerta con canto, sombra y picaporte que gira; la luz de adentro cae al piso.
+      const leaf = el('span', 'door-leaf'), knob = el('span', 'door-knob');
+      knob.append(el('span', 'door-handle'));
+      leaf.append(el('span', 'door-edge'), el('span', 'door-shade'), knob);
+      const frame = el('span', 'doorway');
+      frame.append(el('span', 'hinge'), el('span', 'hinge'));
+      y.append(el('span', 'door-light'), frame, tilt, leaf);
+    } else y.append(tilt);
+  });
+  const enterPic = document.querySelector('.yeti-enter');
+
+  const later = (fn, ms) => setTimeout(fn, ms);
+  const once = (y, cls, ms) => { y.classList.remove(cls); void y.offsetWidth; y.classList.add(cls); clearTimeout(y['t_' + cls]); y['t_' + cls] = later(() => y.classList.remove(cls), ms); };
+  const wave = y => { if (!still.matches) { once(y, 'waving', 2900); once(y, 'happy', 2900); } };
+  const hop = y => { if (!still.matches) { once(y, 'hop', 1300); once(y, 'happy', 1500); } };
+
+  // Parpadeo a ritmo irregular, como una persona.
+  [...pics, desk].forEach(y => {
+    const blink = () => { once(y, 'blink', 140); if (Math.random() < .25) later(() => once(y, 'blink', 140), 260); later(blink, 2200 + Math.random() * 3800); };
+    if (!still.matches) later(blink, 900 + Math.random() * 1500);
+  });
+
+  enterPic.addEventListener('click', () => { hop(enterPic); once(enterPic, 'welcome', 1300); });
+
+  // La puerta se abre cuando la sección aparece y se vuelve a cerrar al salir de la pantalla.
+  if (still.matches || !('IntersectionObserver' in window)) enterPic.classList.add('opened');
+  else new IntersectionObserver(([e]) => {
+    if (e.intersectionRatio > .45) enterPic.classList.add('opened');
+    else if (!e.isIntersecting) enterPic.classList.remove('opened');
+  }, { threshold: [0, .45] }).observe(enterPic);
+  desk.addEventListener('click', () => wave(desk));
+  later(() => wave(desk), 1200);
+  setInterval(() => { if (!document.hidden && desk.getBoundingClientRect().bottom > 0) wave(desk); }, 7000);
+
+  // ---------- El yeti que sostiene el reporte ----------
   const template = document.getElementById('yeti-template');
   const yetis = [...document.querySelectorAll('[data-yeti]')];
   yetis.forEach(y => {
@@ -71,8 +136,6 @@ document.addEventListener('DOMContentLoaded', () => {
     clip.append(template.content.cloneNode(true));
     y.prepend(clip);
   });
-  const heroYeti = document.querySelector('.yeti-hero');
-  const enterYeti = document.querySelector('.yeti-enter');
 
   const timers = new WeakMap();
   function cheer(y, move, ms = move === 'wave' ? 2500 : 1200) {
@@ -84,24 +147,20 @@ document.addEventListener('DOMContentLoaded', () => {
     timers.set(y, setTimeout(() => y.classList.remove('wave', 'hop', 'duck', 'happy'), ms));
   }
 
-  // Se esconde y vuelve a saludar al tocarlo.
-  [heroYeti, enterYeti].forEach(y => y.addEventListener('click', () => {
-    cheer(y, 'duck', 700);
-    setTimeout(() => cheer(y, 'wave'), 520);
-  }));
-  setTimeout(() => cheer(heroYeti, 'wave'), 1500);
+  // Asoma la mano cuando llegás a los reportes.
+  const sheetYeti = document.querySelector('.yeti-sheet');
 
   // Saluda cuando aparece en pantalla y se alegra si vas a entrar.
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) cheer(e.target, 'wave'); }), { threshold: 0.6 }).observe(enterYeti);
+    new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) cheer(e.target, 'wave'); }), { threshold: 0.6 }).observe(sheetYeti);
   }
   const enterBtn = document.getElementById('enter-btn');
-  ['pointerenter', 'focus'].forEach(ev => enterBtn.addEventListener(ev, () => cheer(enterYeti, 'hop')));
+  ['pointerenter', 'focus'].forEach(ev => enterBtn.addEventListener(ev, () => { hop(enterPic); once(enterPic, 'welcome', 1300); }));
 
   // Sigue el puntero con la mirada.
   let frame = 0;
   window.addEventListener('pointermove', e => {
-    if (frame || still.matches) return;
+    if (frame || still.matches || e.pointerType === 'touch') return;
     frame = requestAnimationFrame(() => {
       frame = 0;
       yetis.forEach(y => {
@@ -110,6 +169,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const far = Math.hypot(dx, dy) || 1, reach = Math.min(1, far / 120);
         y.style.setProperty('--ex', `${(dx / far * 5 * reach).toFixed(1)}px`);
         y.style.setProperty('--ey', `${(dy / far * 4 * reach).toFixed(1)}px`);
+      });
+      // Los ojos de las ilustraciones miran al puntero y el cuerpo se inclina hacia él.
+      document.querySelectorAll('.yp-eye').forEach(eye => {
+        const r = eye.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        const far = Math.hypot(dx, dy) || 1, reach = Math.min(1, far / 140) * r.width * .2;
+        eye.style.setProperty('--px', `${(dx / far * reach).toFixed(1)}px`);
+        eye.style.setProperty('--py', `${(dy / far * reach).toFixed(1)}px`);
+      });
+      pics.forEach(y => {
+        const r = y.getBoundingClientRect();
+        const lean = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 600));
+        y.style.setProperty('--tilt', `${(lean * 4).toFixed(2)}deg`);
       });
     });
   }, { passive: true });
