@@ -13,7 +13,6 @@
   --stay-wait: #f0dfbb;
   --night: #1d2c38;
   --display: 'Gluten', 'Inter', sans-serif;
-  --logo-pdf: 'Limelight', Georgia, serif; /* la letra real del PDF */
   --body: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
   color-scheme: light;
 }
@@ -121,7 +120,7 @@ h1 { font-size: min(14.6vw, 11.5rem); line-height: 1.04; text-align: center; whi
 .sheet { background: #fff; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55); padding-bottom: 28px; font-size: .84rem; line-height: 1.4; }
 .sheet > :not(.sheet-head) { margin-inline: 26px; }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; background: #F5EEDD; border-bottom: 4px solid #86b3cf; padding: 26px 26px 18px; }
-.sheet-head span { font: 1.9rem/1 var(--logo-pdf); color: #86b3cf; }
+.sheet-head span { font: 900 1.6rem/1 var(--display); color: #86b3cf; }
 .sheet-head small { font-weight: 600; font-size: .84rem; }
 .sheet-title { font-size: 1.35rem; font-weight: 700; margin-block: 22px 16px; }
 .sheet-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
